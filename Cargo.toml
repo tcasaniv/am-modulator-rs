@@ -2,13 +2,24 @@
 name = "am-modulator"
 version = "0.1.0"
 edition = "2021"
-authors = ["APT-Tx / SDR Contributors"]
+authors = ["Terry Joel Casani Valencia"]
 description = "High-performance AM modulator in Rust: encode WAV and MP3 audio to baseband I/Q and RF carrier signals for SDR"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/apt-tx/am-modulator-rs"
+repository = "https://github.com/tcasaniv/am-modulator-rs"
+homepage = "https://github.com/tcasaniv/am-modulator-rs"
+documentation = "https://docs.rs/am-modulator"
 readme = "README.md"
 keywords = ["am", "modulator", "sdr", "iq", "audio"]
 categories = ["multimedia::encoding", "science"]
+exclude = [
+    "/.github",
+    "/dist",
+    "*.wav",
+    "*.mp3",
+    "*.raw",
+    "*.bin",
+    "*.iq"
+]
 
 [lib]
 name = "am_modulator"
