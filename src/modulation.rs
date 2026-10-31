@@ -22,7 +22,7 @@ fn hilbert_fir(n_taps: usize) -> Vec<f32> {
     let mid = (n_taps / 2) as isize;
     let mut taps = vec![0.0f32; n_taps];
 
-    for i in 0..n_taps {
+    for (i, tap) in taps.iter_mut().enumerate().take(n_taps) {
         let k = i as isize - mid;
         if k % 2 != 0 {
             // h[k] = 2 / (pi * k)
@@ -31,9 +31,9 @@ fn hilbert_fir(n_taps: usize) -> Vec<f32> {
             let w = 0.42
                 - 0.5 * (2.0 * PI * i as f32 / (n_taps - 1) as f32).cos()
                 + 0.08 * (4.0 * PI * i as f32 / (n_taps - 1) as f32).cos();
-            taps[i] = ideal * w;
+            *tap = ideal * w;
         } else {
-            taps[i] = 0.0;
+            *tap = 0.0;
         }
     }
     taps
@@ -135,7 +135,7 @@ pub fn am_modulate_iq(
         }
         AmMode::SsbUsb | AmMode::SsbLsb => {
             let filter_taps = hilbert_fir(65);
-            let delay = (filter_taps.len() / 2) as usize;
+            let delay = filter_taps.len() / 2;
             let q_hilbert = compute_hilbert(&resampled, &filter_taps);
 
             let is_usb = mode == AmMode::SsbUsb;
